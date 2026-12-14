@@ -4,15 +4,21 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getDeck, listCards } from "@/lib/db";
 import { isUuid } from "@/lib/validation";
+import { DbProblem } from "@/components/DbProblem";
 import { NewCardForm } from "@/components/NewCardForm";
 import { BoxPips, Shell, buttonStyles } from "@/components/ui";
 
 async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
-  const deck = isUuid(id) ? await getDeck(id) : null;
+  let deck, cards;
+  try {
+    deck = isUuid(id) ? await getDeck(id) : null;
+    cards = deck ? await listCards(deck.id) : [];
+  } catch (error) {
+    return <DbProblem error={error} />;
+  }
   if (!deck) notFound();
-  const cards = await listCards(deck.id);
 
   return (
     <>

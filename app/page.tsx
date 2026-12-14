@@ -4,10 +4,16 @@ import { connection } from "next/server";
 import { listDecks } from "@/lib/db";
 import { NewDeckForm } from "@/components/NewDeckForm";
 import { Shell } from "@/components/ui";
+import { DbProblem } from "@/components/DbProblem";
 
 async function DeckList() {
   await connection(); // always read fresh data at request time
-  const decks = await listDecks();
+  let decks;
+  try {
+    decks = await listDecks();
+  } catch (error) {
+    return <DbProblem error={error} />;
+  }
   if (decks.length === 0) {
     return <p className="text-ink-soft">No decks yet. Name one above to start adding cards.</p>;
   }
