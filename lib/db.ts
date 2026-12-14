@@ -5,6 +5,16 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 // "server-only" makes the build fail if a client component imports this file.
 
 export type Deck = { id: string; name: string; created_at: string };
+export type Card = {
+  id: string;
+  deck_id: string;
+  front: string;
+  back: string;
+  box: number;
+  created_at: string;
+};
+
+const CARD_COLUMNS = "id, deck_id, front, back, box, created_at";
 
 let client: SupabaseClient | null = null;
 
@@ -36,6 +46,33 @@ export async function createDeck(name: string): Promise<Deck> {
     .from("decks")
     .insert({ name })
     .select("id, name, created_at")
+    .single();
+  return check(data, error);
+}
+
+export async function getDeck(id: string): Promise<Deck | null> {
+  const { data, error } = await supabase()
+    .from("decks")
+    .select("id, name, created_at")
+    .eq("id", id)
+    .maybeSingle();
+  return check(data, error);
+}
+
+export async function listCards(deckId: string): Promise<Card[]> {
+  const { data, error } = await supabase()
+    .from("cards")
+    .select(CARD_COLUMNS)
+    .eq("deck_id", deckId)
+    .order("created_at", { ascending: true });
+  return check(data, error);
+}
+
+export async function addCard(deckId: string, front: string, back: string): Promise<Card> {
+  const { data, error } = await supabase()
+    .from("cards")
+    .insert({ deck_id: deckId, front, back })
+    .select(CARD_COLUMNS)
     .single();
   return check(data, error);
 }
