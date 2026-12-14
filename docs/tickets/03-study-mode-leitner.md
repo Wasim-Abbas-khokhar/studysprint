@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Unit tests: box 2 correct → 3; box 5 correct → 5; box 4 wrong → 1; box 1 wrong → 1
 - [ ] Unit tests: cards in boxes 3, 1, 2 are ordered 1, 2, 3; same box → oldest first

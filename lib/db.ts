@@ -76,3 +76,13 @@ export async function addCard(deckId: string, front: string, back: string): Prom
     .single();
   return check(data, error);
 }
+
+export async function getCard(id: string): Promise<Card | null> {
+  const { data, error } = await supabase().from("cards").select(CARD_COLUMNS).eq("id", id).maybeSingle();
+  return check(data, error);
+}
+
+export async function setCardBox(id: string, box: number): Promise<void> {
+  const { error } = await supabase().from("cards").update({ box }).eq("id", id);
+  check(null, error);
+}

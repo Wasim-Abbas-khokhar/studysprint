@@ -1,6 +1,7 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
+import { nextBox } from "@/lib/leitner";
 import * as db from "@/lib/db";
 import { isUuid, validateCard, validateDeckName } from "@/lib/validation";
 
@@ -26,4 +27,16 @@ export async function addCardAction(deckId: string, _prev: FormState, formData: 
   await db.addCard(deckId, result.value.front, result.value.back);
   refresh();
   return { errors: [] };
+}
+
+export type AnswerResult = { ok: true; box: number } | { ok: false; error: string };
+
+export async function recordAnswerAction(cardId: string, correct: boolean): Promise<AnswerResult> {
+  if (!isUuid(cardId) || typeof correct !== "boolean") return { ok: false, error: "Invalid answer" };
+  const card = await db.getCard(cardId);
+  if (!card) return { ok: false, error: "This card no longer exists" };
+  const box = nextBox(card.box, correct);
+  await db.setCardBox(card.id, box);
+  revalidatePath(`/decks/${card.deck_id}`);
+  return { ok: true, box };
 }
