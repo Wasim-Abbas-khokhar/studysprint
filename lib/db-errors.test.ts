@@ -20,6 +20,11 @@ describe("explainDbError", () => {
     expect(explainDbError("Database error: TypeError: fetch failed")).toContain("SUPABASE_URL");
   });
 
+  it("points to the grants when Postgres denies the server role", () => {
+    const hint = explainDbError("Database error: permission denied for table decks");
+    expect(hint).toContain("grant");
+  });
+
   it("falls back to the Vercel logs for anything else", () => {
     expect(explainDbError("something unexpected")).toContain("logs");
   });
