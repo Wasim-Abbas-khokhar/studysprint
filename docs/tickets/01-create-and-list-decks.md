@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
 - [ ] Creating a deck "Biology" shows it in the list, and it is still there after reload
