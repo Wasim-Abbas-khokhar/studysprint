@@ -5,16 +5,23 @@ import { connection } from "next/server";
 import { getDeck, listCards } from "@/lib/db";
 import { studyOrder } from "@/lib/leitner";
 import { isUuid } from "@/lib/validation";
+import { DbProblem } from "@/components/DbProblem";
 import { StudySession } from "@/components/StudySession";
 import { Shell, buttonStyles } from "@/components/ui";
 
 async function Study({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
-  const deck = isUuid(id) ? await getDeck(id) : null;
+  let deck, rawCards;
+  try {
+    deck = isUuid(id) ? await getDeck(id) : null;
+    rawCards = deck ? await listCards(deck.id) : [];
+  } catch (error) {
+    return <DbProblem error={error} />;
+  }
   if (!deck) notFound();
   // Order is fixed when the session starts (PRD: each card once, lowest box first).
-  const cards = studyOrder(await listCards(deck.id));
+  const cards = studyOrder(rawCards);
 
   if (cards.length === 0) {
     return (
