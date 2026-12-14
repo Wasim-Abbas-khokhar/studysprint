@@ -7,7 +7,7 @@ It recommended re-showing a missed card at the end of the same session. I said n
 Login, editing and deleting decks or cards, import/export, statistics and per-box counts. Each one is a feature on its own, and for a 2-hour build a small app that is tested, committed and live is worth more than a bigger one that isn't.
 
 **3. Name one bug or mistake that a test or git diff caught (or would have caught).**
-Reading the diff for ticket 2 showed the add-card action trusted the deck id sent from the browser, so a junk id would reach the database as a raw error. I added a server-side UUID check with a test. The "box 5 answered correctly stays in box 5" test would also catch the easy off-by-one of letting cards climb to box 6.
+On the live site the page loaded and then disappeared into "This page couldn't load". I reproduced it with a Playwright script against the production build: any database failure crashed the whole page because nothing caught it. I wrote tests for a function that turns database errors into fix-it hints, then caught failures on each page so a red message replaces the deck list instead. The hint then pointed to the real cause, missing table grants in Supabase.
 
 **4. What's the difference between your CLAUDE.md rules and a skill like tdd?**
 CLAUDE.md is this project's standing rules, loaded every session: the stack, the commands, "secrets only from process.env", "max 200 characters". A skill like tdd is a reusable recipe for one kind of job (red, then green, test at agreed seams). It works in any project and is pulled in only when the job fits.
