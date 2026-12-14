@@ -10,4 +10,4 @@
 
 - [x] GitHub repo is public and contains no `.env` file or key
 - [x] Vercel project imported from GitHub with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` set as environment variables
-- [ ] On the live URL: create a deck, add a card, study it, and the box change persists after reload
+- [x] On the live URL: create a deck, add a card, study it, and the box change persists after reload

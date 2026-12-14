@@ -32,7 +32,12 @@ export function StudySession({ deckId, deckName, cards }: { deckId: string; deck
     return (
       <section className="flex flex-col gap-5">
         <h1 className="font-serif text-4xl font-bold">Session complete</h1>
-        <p className="text-lg">You got {correctCount} of {cards.length} right. Missed cards are back in box 1 and will come up first next time.</p>
+        <p className="text-lg">
+          You got {correctCount} of {cards.length} right.
+          {correctCount < cards.length
+            ? " Missed cards are back in box 1 and will come up first next time."
+            : " Every card moved up a box."}
+        </p>
         <div className="flex flex-wrap gap-3">
           <a href={`/decks/${deckId}/study`} className={buttonStyles.primary}>Study again</a>
           <Link href={`/decks/${deckId}`} className={buttonStyles.quiet}>Back to {deckName}</Link>
