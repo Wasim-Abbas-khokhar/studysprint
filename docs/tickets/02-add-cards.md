@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Adding a card shows it on the deck page with "Box 1"
 - [ ] Empty front → "Front is required"; empty back → "Back is required"; both empty → both errors
