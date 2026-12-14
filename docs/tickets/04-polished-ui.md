@@ -4,7 +4,7 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] One accent colour used consistently for primary actions
 - [ ] Study card flips with an animation (and respects reduced-motion)

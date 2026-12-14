@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { getDeck, listCards } from "@/lib/db";
 import { isUuid } from "@/lib/validation";
 import { NewCardForm } from "@/components/NewCardForm";
-
+import { BoxPips, Shell, buttonStyles } from "@/components/ui";
 
 async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
   await connection();
@@ -16,40 +16,45 @@ async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">{deck.name}</h1>
-      <p>{cards.length} {cards.length === 1 ? "card" : "cards"}</p>
-      {cards.length > 0 && (
-        <Link href={`/decks/${deck.id}/study`} className="self-start rounded border px-4 py-2">Study this deck</Link>
-      )}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">Add a card</h2>
+      <header className="flex flex-col gap-4">
+        <h1 className="font-serif text-4xl font-bold leading-tight break-words">{deck.name}</h1>
+        <div className="flex flex-wrap items-center gap-4">
+          {cards.length > 0 && (
+            <Link href={`/decks/${deck.id}/study`} className={buttonStyles.primary}>Study {cards.length === 1 ? "1 card" : `${cards.length} cards`}</Link>
+          )}
+          {cards.length === 0 && <p className="text-ink-soft">Add your first card below, then you can study.</p>}
+        </div>
+      </header>
+
+      <section className="flex flex-col gap-4 rounded-md border border-ink/15 bg-card/60 p-5">
+        <h2 className="font-serif text-2xl font-bold">Add a card</h2>
         <NewCardForm deckId={deck.id} />
       </section>
-      <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">Cards</h2>
-        {cards.length === 0 ? <p>No cards yet.</p> : (
-          <ul className="flex flex-col gap-2">
+
+      {cards.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="font-serif text-2xl font-bold">Cards</h2>
+          <ul className="flex flex-col gap-3">
             {cards.map((card) => (
-              <li key={card.id} className="rounded border px-4 py-3">
-                <p className="font-medium">{card.front}</p>
-                <p>{card.back}</p>
-                <p className="text-sm">Box {card.box}</p>
+              <li key={card.id} className="index-card flex flex-col gap-1 rounded-sm px-5 pb-4 pt-3">
+                <p className="flex min-h-10 items-center font-serif text-lg font-bold break-words">{card.front}</p>
+                <p className="font-serif leading-[1.9rem] break-words">{card.back}</p>
+                <BoxPips box={card.box} />
               </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
     </>
   );
 }
 
 export default function DeckPage({ params }: PageProps<"/decks/[id]">) {
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-6 p-6">
-      <Link href="/">← All decks</Link>
-      <Suspense fallback={<p>Loading deck…</p>}>
+    <Shell back={{ href: "/", label: "All decks" }}>
+      <Suspense fallback={<p className="text-ink-soft">Loading deck…</p>}>
         <DeckDetail params={params} />
       </Suspense>
-    </main>
+    </Shell>
   );
 }

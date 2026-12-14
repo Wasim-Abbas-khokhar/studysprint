@@ -6,6 +6,7 @@ import { getDeck, listCards } from "@/lib/db";
 import { studyOrder } from "@/lib/leitner";
 import { isUuid } from "@/lib/validation";
 import { StudySession } from "@/components/StudySession";
+import { Shell, buttonStyles } from "@/components/ui";
 
 async function Study({ params }: { params: Promise<{ id: string }> }) {
   await connection();
@@ -17,11 +18,11 @@ async function Study({ params }: { params: Promise<{ id: string }> }) {
 
   if (cards.length === 0) {
     return (
-      <>
-        <h1 className="text-2xl font-bold">{deck.name}</h1>
-        <p>Add a card before you study.</p>
-        <Link href={`/decks/${deck.id}`}>Go to the deck</Link>
-      </>
+      <section className="flex flex-col gap-4">
+        <h1 className="font-serif text-4xl font-bold break-words">{deck.name}</h1>
+        <p className="text-lg">Add a card before you study.</p>
+        <Link href={`/decks/${deck.id}`} className={`${buttonStyles.primary} self-start`}>Add a card</Link>
+      </section>
     );
   }
   const sessionCards = cards.map(({ id, front, back, box }) => ({ id, front, back, box }));
@@ -30,10 +31,10 @@ async function Study({ params }: { params: Promise<{ id: string }> }) {
 
 export default function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 p-6">
-      <Suspense fallback={<p>Shuffling the deck…</p>}>
+    <Shell back={{ href: "/", label: "All decks" }}>
+      <Suspense fallback={<p className="text-ink-soft">Sorting cards by box…</p>}>
         <Study params={params} />
       </Suspense>
-    </main>
+    </Shell>
   );
 }
