@@ -26,7 +26,7 @@ npm run dev | npm test | npm run lint | npm run build
 
 ### Issue tracker
 
-Local markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+Local markdown files: the PRD is `docs/PRD.md`, tickets are `docs/tickets/`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 

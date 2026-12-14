@@ -2,6 +2,8 @@
 
 A small flashcard app. Create a deck, add cards (question on the front, answer on the back) and study them with Leitner boxes: a right answer moves a card up a box (max 5), a wrong answer sends it back to box 1, and lower boxes come first.
 
+**Live:** https://studysprint-eight.vercel.app
+
 - PRD: [`docs/PRD.md`](docs/PRD.md)
 - Tickets: [`docs/tickets/`](docs/tickets/)
 - Grill-me decisions: [`docs/grill-me.md`](docs/grill-me.md)
