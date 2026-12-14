@@ -13,6 +13,9 @@ export function explainDbError(message: string): string {
   if (m.includes("could not find the table") || m.includes("does not exist") || m.includes("pgrst205")) {
     return "The decks and cards tables don't exist yet. Run supabase/schema.sql in the Supabase SQL Editor.";
   }
+  if (m.includes("permission denied")) {
+    return "The server's key isn't allowed to use the tables. In the Supabase SQL Editor run: grant usage on schema public to service_role; grant select, insert, update, delete on table public.decks, public.cards to service_role;";
+  }
   if (m.includes("fetch failed") || m.includes("enotfound") || m.includes("econnrefused")) {
     return "The server can't reach Supabase. Check that SUPABASE_URL is your Project URL (https://<ref>.supabase.co) and that the project isn't paused.";
   }
